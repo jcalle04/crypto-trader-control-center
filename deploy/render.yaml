@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: crypto-trader-bot-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: APP_MODE
+        value: "combined"
+      - key: POLL_SECONDS
+        value: "30"
+      - key: AB_DAYS
+        value: "3650"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: false
+
+  - type: worker
+    name: crypto-trader-bot-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_MODE
+        value: "worker"
+      - key: POLL_SECONDS
+        value: "30"
+      - key: AB_DAYS
+        value: "3650"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: false

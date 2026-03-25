@@ -1,0 +1,69 @@
+universe:
+  symbols:
+    - BTC/USDT
+    - ETH/USDT
+    - SOL/USDT
+  timeframe: 15m
+
+strategy:
+  name: momentum_reversion
+  trend_ema_fast: 20
+  trend_ema_slow: 100
+  rsi_period: 14
+  rsi_buy: 42
+  rsi_sell: 62
+  atr_period: 14
+  atr_stop_mult: 2.2
+  take_profit_r: 1.8
+
+risk:
+  risk_per_trade_pct: 0.6
+  max_exposure_pct: 40
+  stop_after_consecutive_losses: 4
+
+execution:
+  poll_seconds: 60
+  order_type: market
+  allow_short: false
+  min_notional_usdt: 10
+
+backtest:
+  warmup_candles: 220
+  slippage_bps: 6
+  taker_fee_bps: 10
+  initial_balance_usdt: 100
+
+paper:
+  initial_balance_usdt: 100
+
+live:
+  dry_run_guard: true
+
+news:
+  enabled: true
+  poll_seconds: 60
+  lookback_minutes: 180
+  block_buy_if_score_below: -2.0
+  boost_buy_if_score_above: 2.0
+  rss_feeds:
+    - https://www.coindesk.com/arc/outboundfeeds/rss/
+    - https://cointelegraph.com/rss
+    - https://www.theblock.co/rss.xml
+    - https://decrypt.co/feed
+
+copytrade:
+  enabled: true
+  lookback_minutes: 120
+  context_weight: 0.5
+  copy_weight: 0.5
+  min_combined_buy_score: 0.0
+  binance_period: 5m
+  binance_limit: 30
+
+copy_only:
+  enabled: true
+  initial_balance_usdt: 100
+  buy_score_threshold: 0.8
+  sell_score_threshold: -0.2
+  stop_loss_pct: 2.0
+  take_profit_pct: 3.5

@@ -1,0 +1,17 @@
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+state
+reports
+
+build
+*.egg-info
+
+.env
+.git
+.gitignore
+
+.DS_Store
