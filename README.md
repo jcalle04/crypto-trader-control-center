@@ -1,5 +1,9 @@
 # Crypto Trader Control Center
 
+[![Python](https://img.shields.io/badge/python-3.9%2B-3776AB)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Repo](https://img.shields.io/badge/github-crypto--trader--control--center-181717?logo=github)](https://github.com/jcalle04/crypto-trader-control-center)
+
 AB testing lab for automated crypto trading strategies:
 - `paper` module (hybrid: technical + news + copy signals)
 - `copy_paper` module (copy-only)
